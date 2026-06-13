@@ -1,5 +1,5 @@
 source ./config.sh
-source activate proteinnpt_env
+source ../.venv/bin/activate
 
 export DMS_index=0 #Replace with index of desired DMS assay in the ProteinGym reference file (`utils/proteingym`)
 

@@ -210,7 +210,7 @@ def process_ESM_batch(batch, model, alphabet, max_positions, long_sequences_slic
     raw_sequence_length = max(len(seq) for _, seq in batch['mutant_mutated_seq_pairs'])
     batch_size = len(batch['mutant_mutated_seq_pairs'])
     if max_positions is not None and raw_sequence_length + 1 > max_positions: # Adding one for the BOS token
-        batch['mutant_mutated_seq_pairs'], batch_target_labels, _, _ = slice_sequences(
+        batch['mutant_mutated_seq_pairs'], batch_target_labels, _ = slice_sequences(
                 list_mutant_mutated_seq_pairs = batch['mutant_mutated_seq_pairs'], 
                 max_positions=max_positions,
                 method=long_sequences_slicing_method,

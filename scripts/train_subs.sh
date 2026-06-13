@@ -1,5 +1,5 @@
 source ./config.sh
-source activate proteinnpt_env
+source ../.venv/bin/activate
 
 export model_config_location=$ProteinNPT_config_location # [ProteinNPT_config_location|Embeddings_MSAT_config_location|Embeddings_Tranception_config_location|Embeddings_ESM1v_config_location|OHE_config_location|OHE_TranceptEVE_config_location]
 export sequence_embeddings_folder=$MSAT_embeddings_folder # [MSAT_embeddings_folder|Tranception_embeddings_folder|ESM1v_embeddings_folder]
@@ -9,6 +9,7 @@ export assay_index=0 #Replace with index of desired DMS assay in the ProteinGym 
 export model_name_suffix='All_singles_final' #Give a name to the model
 
 python train.py \
+    --assay_data_folder ${CV_subs_singles_data_folder} \
     --data_location ${proteinnpt_data_path} \
     --assay_reference_file_location ${DMS_reference_file_path_subs} \
     --model_config_location ${model_config_location} \
